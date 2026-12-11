@@ -101,6 +101,8 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [serviceTab, setServiceTab] = useState("all");
 
+  const navigate = (path: string) => { window.location.href = path; };
+
   const filteredStays = searchQuery
     ? stays.filter((s) => s.location.toLowerCase().includes(searchQuery.toLowerCase()))
     : stays;
@@ -133,7 +135,7 @@ export default function HomePage() {
         <Text as="h2" variant="title">Your reservations</Text>
         <div className="hp-reservations-row">
           {Array(4).fill(null).map((_, i) => (
-            <Card key={i}>
+            <Card key={i} onClick={() => navigate("/listing")} style={{ cursor: "pointer" }}>
               <Text>Your reservation</Text>
               <Badge tone="danger">CANCELED</Badge>
               <Text>tiny house, tiny farm</Text>
@@ -153,7 +155,7 @@ export default function HomePage() {
         </div>
         <div className="hp-stays-grid">
           {displayedStays.map((stay, i) => (
-            <Card key={stay.location}>
+            <Card key={stay.location} onClick={() => navigate("/listing")} style={{ cursor: "pointer" }}>
               <div className="hp-card-photo" style={{ background: gradients[i % gradients.length] }} />
               <Text as="h3" variant="title">{stay.type}</Text>
               <Text>{stay.location}</Text>

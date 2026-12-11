@@ -30,6 +30,8 @@ const listing = {
 export default function BookingConfirmationPage() {
   const [payment, setPayment] = useState("now");
 
+  const navigate = (path: string) => { window.location.href = path; };
+
   const priceLines = [
     { id: "r1", cells: [`${listing.nights} nights x $${listing.pricePerNight}`, `$${listing.total}`] },
   ];
@@ -111,7 +113,7 @@ export default function BookingConfirmationPage() {
               <Text as="p" tone="secondary">Dates</Text>
               <Text as="p">{listing.dates}</Text>
             </div>
-            <Button variant="tertiary">Change</Button>
+            <Button variant="tertiary" onClick={() => navigate("/listing")}>Change</Button>
           </div>
 
           <div className="bc-summary__row">
@@ -119,7 +121,7 @@ export default function BookingConfirmationPage() {
               <Text as="p" tone="secondary">Guests</Text>
               <Text as="p">{listing.guests}</Text>
             </div>
-            <Button variant="tertiary">Change</Button>
+            <Button variant="tertiary" onClick={() => navigate("/listing")}>Change</Button>
           </div>
 
           <div className="bc-summary__row bc-summary__row--bordered">

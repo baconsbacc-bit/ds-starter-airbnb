@@ -164,9 +164,7 @@ export default function ListingDetailPage() {
               onValueChange={setGuests}
             />
 
-            <Link href="/booking" style={{ display: "block" }}>
-              <Button variant="primary" size="l" style={{ width: "100%" }}>Reserve</Button>
-            </Link>
+            <Button variant="primary" size="l" style={{ width: "100%" }} onClick={() => { window.location.href = "/booking"; }}>Reserve</Button>
             <p style={{ textAlign: "center" }}>
               <Text as="span" tone="secondary">You won't be charged yet</Text>
             </p>
